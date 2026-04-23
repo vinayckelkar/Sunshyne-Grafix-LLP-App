@@ -1,0 +1,13 @@
+{
+  "name": "Sunshyne Business Suite - 24.04.2026",
+  "description": "Comprehensive ERP and Project Management system for Sunshyne Grafix LLP, featuring Inventory, Sales, Job Tracking, and Staff Attendance.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "Firebase",
+    "Real-time Updates",
+    "Admin Dashboard"
+  ]
+}

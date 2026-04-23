@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Stock item for printing and signage",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Vinyl", "Canvas", "Wallpapers", "Signage", "Frames", "Inks"] },
+        "stockLevel": { "type": "number" },
+        "unit": { "type": "string", "enum": ["sq ft", "pcs", "rolls", "liters"] },
+        "lowStockThreshold": { "type": "number" },
+        "pricePerUnit": { "type": "number" }
+      },
+      "required": ["name", "category", "stockLevel", "unit"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Project or service job",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "clientName": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Completed", "Cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Received"] },
+        "assignedStaff": { "type": "array" },
+        "materialUsed": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "deadline": { "type": "string" },
+        "beforePhotos": { "type": "array" },
+        "afterPhotos": { "type": "array" }
+      },
+      "required": ["title", "clientName", "status"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Customer information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "gstin": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "Supplier information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "gstin": { "type": "string" },
+        "address": { "type": "string" },
+        "category": { "type": "string" },
+        "paymentTerms": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial record (Sales, Purchase, Payment, etc.)",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["Sales Invoice", "Proforma Invoice", "Sales Return", "Purchase Bill", "Purchase Return", "Payment Received", "Payment Paid", "Expense"] },
+        "number": { "type": "string" },
+        "date": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientGSTIN": { "type": "string" },
+        "billingAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "cgst": { "type": "number" },
+        "sgst": { "type": "number" },
+        "igst": { "type": "number" },
+        "totalGst": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "roundOff": { "type": "number" },
+        "status": { "type": "string" },
+        "paymentMode": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "relatedInvoiceId": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["type", "number", "date", "totalAmount"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "Employee information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "active": { "type": "boolean" },
+        "shiftId": { "type": "string" },
+        "baseSalary": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "location": { "type": "object" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "referenceFace": { "type": "string", "description": "URL or Base64 of reference face for verification" }
+      },
+      "required": ["name", "role", "active"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance record",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "date": { "type": "string" },
+        "checkIn": { "type": "string", "format": "date-time" },
+        "checkOut": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Present", "Absent", "Late", "Half Day", "On Leave", "On Break"] },
+        "checkInLocation": { "type": "object" },
+        "checkOutLocation": { "type": "object" },
+        "totalWorkingHours": { "type": "number" },
+        "breaks": { "type": "array" },
+        "isGeoFenced": { "type": "boolean" }
+      },
+      "required": ["staffId", "date"]
+    },
+    "Shift": {
+      "title": "Shift",
+      "description": "Work shift definition",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "graceTime": { "type": "number" },
+        "halfDayThreshold": { "type": "number" },
+        "location": { "type": "object" },
+        "radius": { "type": "number" }
+      },
+      "required": ["name", "startTime", "endTime"]
+    },
+    "Leave": {
+      "title": "Leave",
+      "description": "Leave request and status",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "startDate", "endDate", "status"]
+    },
+    "AttendanceLog": {
+      "title": "AttendanceLog",
+      "description": "Individual punch session",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "date": { "type": "string" },
+        "punchIn": { "type": "string", "format": "date-time" },
+        "punchOut": { "type": "string", "format": "date-time" },
+        "duration": { "type": "number" },
+        "locationIn": { "type": "object" },
+        "locationOut": { "type": "object" },
+        "selfieIn": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["Verified", "Failed", "Pending"] }
+      },
+      "required": ["staffId", "date", "punchIn"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Inventory items"
+    },
+    "/jobs/{jobId}": {
+      "schema": "Job",
+      "description": "Active and past jobs"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Customer database"
+    },
+    "/vendors/{vendorId}": {
+      "schema": "Vendor",
+      "description": "Supplier database"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "All financial transactions"
+    },
+    "/staff/{staffId}": {
+      "schema": "Staff",
+      "description": "Employee directory"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "Attendance",
+      "description": "Daily attendance logs"
+    },
+    "/attendance/{attendanceId}/pings/{pingId}": {
+      "schema": "object",
+      "description": "Live location tracking pings"
+    },
+    "/shifts/{shiftId}": {
+      "schema": "Shift",
+      "description": "Work shift schedules"
+    },
+    "/leaves/{leaveId}": {
+      "schema": "Leave",
+      "description": "Personnel leave records"
+    },
+    "/attendance_logs/{logId}": {
+      "schema": "AttendanceLog",
+      "description": "Individual punch sessions"
+    }
+  },
+  "admins": ["vinayckelkar@gmail.com", "write@sunshynegrafix.com"]
+}
